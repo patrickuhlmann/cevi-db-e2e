@@ -2,6 +2,10 @@
 
 Fachliche Verhaltensänderungen von cevi.db (hitobito), die beim Anpassen der E2E-Tests aufgefallen sind.
 
+## Nach Release 2026-11 (festgestellt am 2026-11-23)
+
+- **Beschreibung von Anlässen und Kursen ist ein Rich-Text-Feld.** Im Anlass-/Kursformular (auch in Eventvorlagen) ist "Beschreibung" kein einfaches Textfeld mehr, sondern ein Trix-Editor mit Formatierungsleiste (fett, kursiv, Links, Listen …), wie bei den Hilfetexten. Ein aus einer Vorlage erstellter Anlass übernimmt die Beschreibung weiterhin.
+
 ## Release 2026-11 (hitobito `45c2ca9f`, hitobito_cevi `8348b8cd`, hitobito_youth `08df1d7f`)
 
 - **Zusätzliche Adressen für Personen und Gruppen sind aktiviert** (hitobito/hitobito#4471). Im Bearbeiten-Formular (bei Gruppen im Tab "Kontaktangaben") gibt es den neuen Block "Weitere Adressen" mit Kategorie (Person: Arbeit/Rechnungsadresse/Andere, Gruppe: Rechnungsadresse/Andere), Öffentlich-Checkbox, "Namen übernehmen" und Adressfeldern. Auf der Detailseite erscheinen sie direkt nach der Hauptadresse, vor den E-Mail-Adressen, mit der Kategorie darunter.

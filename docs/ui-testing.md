@@ -317,6 +317,7 @@ Ablauf: `/groups/:id/csv_imports/new` → Datei per `setInputFiles` (Buffer, Tre
   ```
   Führt auf `…/events/new?source_id=<vorlage>`. Alle Angaben ausser den Daten sind übernommen, die Fragen inkl. Disclosure ebenfalls. Nur das Startdatum muss neu gesetzt werden. **Achtung:** Bleiben Vorlagen in E2E Jungschar/E2E Mio liegen, kann `getByRole('link', { name: /Anlass erstellen/ })` in `anlass.spec.ts` mehrdeutig werden. Darum räumen alle Vorlagen-Tests am Anfang und am Ende auf.
 - Nach dem Speichern über `waitForURL`/`toHaveURL` auf die Zielseite warten. `waitForLoadState()` direkt nach dem Klick liefert oft noch die alte URL.
+- **Beschreibung ist ein Trix-Editor** (seit Nov. 2026, vorher `<textarea>`): `trix-editor#event_description` ist `contenteditable` mit einem versteckten Input. `fill()` funktioniert, `toHaveValue()` schlägt mit "Not an input element" fehl. Übernommenen Inhalt mit `toHaveText()` prüfen. Gilt für alle Anlass-/Kursformulare.
 
 ## Anmeldefragen: Sichtbarkeit der Antworten ("Einsehbar für")
 

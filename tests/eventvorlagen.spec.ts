@@ -42,7 +42,8 @@ async function createAnlassTemplate(page: Page, groupId: number, name: string, {
   await page.goto(`/groups/${groupId}/event_templates`);
   await page.getByRole('link', { name: 'Anlass Vorlage erstellen' }).click();
   await page.locator('#event_name').fill(name);
-  await page.locator('#event_description').fill(`Beschreibung aus ${name}`);
+  // Beschreibung ist ein Trix-Editor (contenteditable), fill() funktioniert
+  await page.locator('trix-editor#event_description').fill(`Beschreibung aus ${name}`);
   if (inherit) await page.locator('#event_inherit').check();
   await setEventContact(page);
   await setQuestionDisclosures(page);
@@ -103,7 +104,7 @@ test.describe('Eventvorlagen', () => {
     await menu.getByRole('link', { name: templateName }).click();
     await expect(page).toHaveURL(/\/events\/new\?source_id=\d+/);
     await expect(page.locator('#event_name')).toHaveValue(templateName);
-    await expect(page.locator('#event_description')).toHaveValue(`Beschreibung aus ${templateName}`);
+    await expect(page.locator('trix-editor#event_description')).toHaveText(`Beschreibung aus ${templateName}`);
     await page.locator('#event_name').fill('E2E Anlass aus Vorlage');
     await page.locator('a[href="#dates"]').click();
     const startAtInput = page.locator('input[id$="_start_at_date"]').first();

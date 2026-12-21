@@ -4,6 +4,8 @@ Fachliche Verhaltensänderungen von cevi.db (hitobito), die beim Anpassen der E2
 
 ## Nach Release 2026-11 (festgestellt am 2026-11-23)
 
+- **Schnellsuche-Vorschläge zeigen die Personennummer** (festgestellt am 2026-12-21). Der Vorschlag lautet jetzt z.B. "E2E AL (3552)" statt nur "E2E AL".
+
 - **Beschreibung von Anlässen und Kursen ist ein Rich-Text-Feld.** Im Anlass-/Kursformular (auch in Eventvorlagen) ist "Beschreibung" kein einfaches Textfeld mehr, sondern ein Trix-Editor mit Formatierungsleiste (fett, kursiv, Links, Listen …), wie bei den Hilfetexten. Ein aus einer Vorlage erstellter Anlass übernimmt die Beschreibung weiterhin.
 
 ## Release 2026-11 (hitobito `45c2ca9f`, hitobito_cevi `8348b8cd`, hitobito_youth `08df1d7f`)

@@ -40,7 +40,8 @@ test.describe('Schnellsuche', () => {
   test('Person wird über ihre ID gefunden', async ({ page }) => {
     await page.locator('#quicksearch').pressSequentially(String(E2E_AL_PERSON_ID), { delay: 50 });
     const firstSuggestion = page.locator('#quicksearch ~ [role="listbox"] [role="option"]').first();
-    await expect(firstSuggestion).toHaveText('E2E AL');
+    // Vorschlag zeigt Name und ID, z.B. "E2E AL (3552)"
+    await expect(firstSuggestion).toHaveText(new RegExp(`^\\s*E2E AL \\(${E2E_AL_PERSON_ID}\\)$`));
     await page.screenshot({ path: 'screenshots/quicksearch_id_vorschlag.png' });
 
     await firstSuggestion.click();
